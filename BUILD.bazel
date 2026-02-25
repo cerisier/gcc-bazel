@@ -1,0 +1,194 @@
+load("@bazel_lib//lib:copy_to_directory.bzl", "copy_to_directory")
+load("@bazel_lib//lib:copy_file.bzl", "copy_file")
+load("@bazel_lib//lib:run_binary.bzl", "run_binary")
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+
+copy_to_directory(
+    name = "libstdcxx_host_headers_extra",
+    srcs = [
+        "@gcc_src//:libstdc++-v3/config/io/basic_file_stdio.h",
+        "@gcc_src//:libstdc++-v3/config/allocator/malloc_allocator_base.h",
+        "@gcc_src//:libstdc++-v3/config/io/c_io_stdio.h",
+
+        # Other variants are possible but we force gnu here.
+        "@gcc_src//:libstdc++-v3/config/locale/gnu/c_locale.h",
+        "@gcc_src//:libstdc++-v3/config/locale/gnu/messages_members.h",
+        "@gcc_src//:libstdc++-v3/config/locale/gnu/time_members.h",
+    ],
+    replace_prefixes = {
+        "libstdc++-v3/config/io/basic_file_stdio.h": "bits/basic_file.h",
+        "libstdc++-v3/config/allocator/malloc_allocator_base.h": "bits/c++allocator.h",
+        "libstdc++-v3/config/io/c_io_stdio.h": "bits/c++io.h",
+        "libstdc++-v3/config/locale/gnu/c_locale.h": "bits/c++locale.h",
+        "libstdc++-v3/config/locale/gnu/messages_members.h": "bits/messages_members.h",
+        "libstdc++-v3/config/locale/gnu/time_members.h": "bits/time_members.h",
+    },
+    include_external_repositories = ["**"],
+)
+
+copy_to_directory(
+    name = "libstdcxx_host_headers",
+    srcs = [
+        "@gcc_src//:libstdcxx_host_headers",
+    ],
+    replace_prefixes = {
+        "**/": "bits/",
+    },
+    include_external_repositories = ["**"],
+)
+
+copy_to_directory(
+    name = "libstdcxx_bits_host_headers",
+    srcs = [
+        "@gcc_src//:libstdcxx_bits_host_headers",
+    ],
+    replace_prefixes = {
+        "**/": "bits/",
+    },
+    include_external_repositories = ["**"],
+)
+
+copy_to_directory(
+    name = "libstdcxx_ext_host_headers",
+    srcs = [
+        "@gcc_src//:libstdcxx_ext_host_headers",
+    ],
+    replace_prefixes = {
+        "**/": "ext/",
+    },
+    include_external_repositories = ["**"],
+)
+
+copy_to_directory(
+    name = "libstdcxx_thread_host_headers",
+    srcs = [
+        "@gcc_src//:libgcc/gthr.h",
+        "@gcc_src//:libgcc/gthr-single.h",
+        "@gcc_src//:libgcc/gthr-posix.h",
+    ],
+    replace_prefixes = {
+        "**/": "bits/",
+    },
+    include_external_repositories = ["**"],
+)
+
+copy_to_directory(
+    name = "libstdcxx_host_install_dir",
+    srcs = [
+        ":libstdcxx_host_headers",
+        ":libstdcxx_bits_host_headers",
+        ":libstdcxx_ext_host_headers",
+        ":libstdcxx_host_headers_extra",
+        ":libstdcxx_thread_host_headers",
+    ],
+    replace_prefixes = {
+        "libstdcxx_host_headers/": "",
+        "libstdcxx_bits_host_headers/": "",
+        "libstdcxx_ext_host_headers/": "",
+        "libstdcxx_host_headers_extra/": "",
+        "libstdcxx_thread_host_headers/": "",
+    },
+)
+
+# From libstdc++-v3/include/Makefile.am.
+#
+# install-data-local: install-headers
+# install-headers:
+copy_to_directory(
+    name = "libstdcxx_include_dir",
+    srcs = [
+        "@gcc_src//:libstdcxx_bits_headers",
+        "@gcc_src//:libstdcxx_backward_headers",
+        "@gcc_src//:libstdcxx_std_headers",
+        "@gcc_src//:libstdcxx_debug_headers",
+        # ":libstdcxx_host_headers",
+        # ":libstdcxx_bits_host_headers",
+        # ":libstdcxx_host_headers_extra",
+        # ":libstdcxx_thread_host_headers",
+        "@gcc_src//:libstdcxx_c_base_headers",
+        "@gcc_src//:libstdcxx_ext_headers",
+        "@gcc_src//:libstdcxx_pb_headers1",
+        "@gcc_src//:libstdcxx_pb_headers2",
+        "@gcc_src//:libstdcxx_pb_headers3",
+        "@gcc_src//:libstdcxx_pb_headers4",
+        "@gcc_src//:libstdcxx_pb_headers5",
+        "@gcc_src//:libstdcxx_pb_headers6",
+        "@gcc_src//:libstdcxx_pb_headers7",
+        "@gcc_src//:libstdcxx_tr1_headers",
+        "@gcc_src//:libstdcxx_tr2_headers",
+        "@gcc_src//:libstdcxx_decimal_headers",
+        "@gcc_src//:libstdcxx_experimental_headers",
+        "@gcc_src//:libstdcxx_experimental_bits_headers",
+        "@gcc_src//:libstdcxx_c_compatibility_headers",
+        "@gcc_src//:libstdcxx_parallel_headers",
+        # ":libstdcxx_ext_host_headers",
+        "@gcc_src//:libstdcxx_pstl_headers",
+    ],
+    replace_prefixes = {
+        "libstdc++-v3/include/": "",
+        "libstdc++-v3/include/std": "",
+        "libstdc++-v3/include/c": "",
+        "libstdc++-v3/include/c_global": "",
+        "libstdc++-v3/include/c_std": "",
+        "libstdc++-v3/include/c_compatibility": "",
+    },
+    include_external_repositories = ["**"]
+)
+
+cc_binary(
+    name = "gthr_sed",
+    srcs = ["gthr_sed.c"],
+)
+
+# Generate rewritten thread headers the same way as the libstdc++ Makefile.am rules.
+# These correspond to:
+#   ${host_builddir}/gthr*.h: ... sed ... < $< > $@
+run_binary(
+    name = "gthr_h",
+    srcs = ["@gcc_src//:libgcc/gthr.h"],
+    outs = ["gthr.h"],
+    args = [
+        "gthr",
+        "$(location @gcc_src//:libgcc/gthr.h)",
+        "$(location gthr.h)",
+    ],
+    tool = ":gthr_sed",
+)
+
+run_binary(
+    name = "gthr_single_h",
+    srcs = ["@gcc_src//:libgcc/gthr-single.h"],
+    outs = ["gthr-single.h"],
+    args = [
+        "gthr-single",
+        "$(location @gcc_src//:libgcc/gthr-single.h)",
+        "$(location gthr-single.h)",
+    ],
+    tool = ":gthr_sed",
+)
+
+run_binary(
+    name = "gthr_posix_h",
+    srcs = ["@gcc_src//:libgcc/gthr-posix.h"],
+    outs = ["gthr-posix.h"],
+    args = [
+        "gthr-posix",
+        "$(location @gcc_src//:libgcc/gthr-posix.h)",
+        "$(location gthr-posix.h)",
+    ],
+    tool = ":gthr_sed",
+)
+
+# Default thread header. Using gthr-posix.h here; adjust to match GCC's ${thread_header}
+# selection if needed.
+run_binary(
+    name = "gthr_default_h",
+    srcs = ["@gcc_src//:libgcc/gthr-posix.h"],
+    outs = ["gthr-default.h"],
+    args = [
+        "gthr-default",
+        "$(location @gcc_src//:libgcc/gthr-posix.h)",
+        "$(location gthr-default.h)",
+    ],
+    tool = ":gthr_sed",
+)

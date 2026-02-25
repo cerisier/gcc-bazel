@@ -1,0 +1,14 @@
+module(name = "libstdcxx_headers", version = "0.0.1")
+
+bazel_dep(name = "bazel_skylib", version = "1.9.0")
+bazel_dep(name = "bazel_lib", version = "3.1.0")
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "rules_cc", version = "0.2.16")
+
+new_local_repository = use_repo_rule("@bazel_tools//tools/build_defs/repo:local.bzl", "new_local_repository")
+
+new_local_repository(
+    name = "gcc_src",
+    path = "..",
+    build_file = "//:gcc.BUILD.bazel",
+)

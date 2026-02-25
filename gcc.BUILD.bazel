@@ -1,0 +1,1233 @@
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "gcc_datestamp",
+    srcs = ["gcc/DATESTAMP"],
+)
+
+filegroup(
+    name = "gcc_basever",
+    srcs = ["gcc/BASE-VER"],
+)
+
+filegroup(
+    name = "libstdcxx_cxxconfig_template",
+    srcs = ["libstdc++-v3/include/bits/c++config"],
+)
+
+filegroup(
+    name = "libstdcxx_std_freestanding",
+    srcs = [
+        "libstdc++-v3/include/std/algorithm",
+        "libstdc++-v3/include/std/array",
+        "libstdc++-v3/include/std/atomic",
+        "libstdc++-v3/include/std/bit",
+        "libstdc++-v3/include/std/bitset",
+        "libstdc++-v3/include/std/concepts",
+        "libstdc++-v3/include/std/coroutine",
+        "libstdc++-v3/include/std/expected",
+        "libstdc++-v3/include/std/functional",
+        "libstdc++-v3/include/std/generator",
+        "libstdc++-v3/include/std/iterator",
+        "libstdc++-v3/include/std/limits",
+        "libstdc++-v3/include/std/mdspan",
+        "libstdc++-v3/include/std/memory",
+        "libstdc++-v3/include/std/numbers",
+        "libstdc++-v3/include/std/numeric",
+        "libstdc++-v3/include/std/optional",
+        "libstdc++-v3/include/std/ranges",
+        "libstdc++-v3/include/std/ratio",
+        "libstdc++-v3/include/std/scoped_allocator",
+        "libstdc++-v3/include/std/source_location",
+        "libstdc++-v3/include/std/span",
+        "libstdc++-v3/include/std/string_view",
+        "libstdc++-v3/include/std/tuple",
+        "libstdc++-v3/include/std/type_traits",
+        "libstdc++-v3/include/std/typeindex",
+        "libstdc++-v3/include/std/utility",
+        "libstdc++-v3/include/std/variant",
+        "libstdc++-v3/include/std/version",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_std_headers",
+    srcs = [
+        ":libstdcxx_std_freestanding",
+        "libstdc++-v3/include/std/any",
+        "libstdc++-v3/include/std/barrier",
+        "libstdc++-v3/include/std/charconv",
+        "libstdc++-v3/include/std/chrono",
+        "libstdc++-v3/include/std/codecvt",
+        "libstdc++-v3/include/std/complex",
+        "libstdc++-v3/include/std/condition_variable",
+        "libstdc++-v3/include/std/debugging",
+        "libstdc++-v3/include/std/deque",
+        "libstdc++-v3/include/std/execution",
+        "libstdc++-v3/include/std/filesystem",
+        "libstdc++-v3/include/std/flat_map",
+        "libstdc++-v3/include/std/flat_set",
+        "libstdc++-v3/include/std/format",
+        "libstdc++-v3/include/std/forward_list",
+        "libstdc++-v3/include/std/fstream",
+        "libstdc++-v3/include/std/future",
+        "libstdc++-v3/include/std/inplace_vector",
+        "libstdc++-v3/include/std/iomanip",
+        "libstdc++-v3/include/std/ios",
+        "libstdc++-v3/include/std/iosfwd",
+        "libstdc++-v3/include/std/iostream",
+        "libstdc++-v3/include/std/istream",
+        "libstdc++-v3/include/std/latch",
+        "libstdc++-v3/include/std/list",
+        "libstdc++-v3/include/std/locale",
+        "libstdc++-v3/include/std/map",
+        "libstdc++-v3/include/std/memory_resource",
+        "libstdc++-v3/include/std/mutex",
+        "libstdc++-v3/include/std/ostream",
+        "libstdc++-v3/include/std/print",
+        "libstdc++-v3/include/std/queue",
+        "libstdc++-v3/include/std/random",
+        "libstdc++-v3/include/std/regex",
+        "libstdc++-v3/include/std/semaphore",
+        "libstdc++-v3/include/std/set",
+        "libstdc++-v3/include/std/shared_mutex",
+        "libstdc++-v3/include/std/spanstream",
+        "libstdc++-v3/include/std/sstream",
+        "libstdc++-v3/include/std/syncstream",
+        "libstdc++-v3/include/std/stack",
+        "libstdc++-v3/include/std/stacktrace",
+        "libstdc++-v3/include/std/stdexcept",
+        "libstdc++-v3/include/std/stdfloat",
+        "libstdc++-v3/include/std/stop_token",
+        "libstdc++-v3/include/std/streambuf",
+        "libstdc++-v3/include/std/string",
+        "libstdc++-v3/include/std/system_error",
+        "libstdc++-v3/include/std/text_encoding",
+        "libstdc++-v3/include/std/thread",
+        "libstdc++-v3/include/std/unordered_map",
+        "libstdc++-v3/include/std/unordered_set",
+        "libstdc++-v3/include/std/valarray",
+        "libstdc++-v3/include/std/vector",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_bits_freestanding",
+    srcs = [
+        "libstdc++-v3/include/bits/algorithmfwd.h",
+        "libstdc++-v3/include/bits/align.h",
+        "libstdc++-v3/include/bits/allocator.h",
+        "libstdc++-v3/include/bits/alloc_traits.h",
+        "libstdc++-v3/include/bits/atomic_base.h",
+        "libstdc++-v3/include/bits/c++0x_warning.h",
+        "libstdc++-v3/include/bits/boost_concept_check.h",
+        "libstdc++-v3/include/bits/concept_check.h",
+        "libstdc++-v3/include/bits/char_traits.h",
+        "libstdc++-v3/include/bits/cpp_type_traits.h",
+        "libstdc++-v3/include/bits/elements_of.h",
+        "libstdc++-v3/include/bits/enable_special_members.h",
+        "libstdc++-v3/include/bits/functexcept.h",
+        "libstdc++-v3/include/bits/functional_hash.h",
+        "libstdc++-v3/include/bits/intcmp.h",
+        "libstdc++-v3/include/bits/invoke.h",
+        "libstdc++-v3/include/bits/iterator_concepts.h",
+        "libstdc++-v3/include/bits/new_except.h",
+        "libstdc++-v3/include/bits/new_throw.h",
+        "libstdc++-v3/include/bits/max_size_type.h",
+        "libstdc++-v3/include/bits/memoryfwd.h",
+        "libstdc++-v3/include/bits/monostate.h",
+        "libstdc++-v3/include/bits/move.h",
+        "libstdc++-v3/include/bits/ostream.h",
+        "libstdc++-v3/include/bits/out_ptr.h",
+        "libstdc++-v3/include/bits/predefined_ops.h",
+        "libstdc++-v3/include/bits/parse_numbers.h",
+        "libstdc++-v3/include/bits/ptr_traits.h",
+        "libstdc++-v3/include/bits/range_access.h",
+        "libstdc++-v3/include/bits/ranges_algo.h",
+        "libstdc++-v3/include/bits/ranges_algobase.h",
+        "libstdc++-v3/include/bits/ranges_base.h",
+        "libstdc++-v3/include/bits/ranges_cmp.h",
+        "libstdc++-v3/include/bits/ranges_uninitialized.h",
+        "libstdc++-v3/include/bits/ranges_util.h",
+        "libstdc++-v3/include/bits/refwrap.h",
+        "libstdc++-v3/include/bits/sat_arith.h",
+        "libstdc++-v3/include/bits/stdexcept_except.h",
+        "libstdc++-v3/include/bits/stdexcept_throw.h",
+        "libstdc++-v3/include/bits/stdexcept_throwdef.h",
+        "libstdc++-v3/include/bits/stdexcept_throwfwd.h",
+        "libstdc++-v3/include/bits/stl_algo.h",
+        "libstdc++-v3/include/bits/stl_algobase.h",
+        "libstdc++-v3/include/bits/stl_construct.h",
+        "libstdc++-v3/include/bits/stl_function.h",
+        "libstdc++-v3/include/bits/stl_iterator.h",
+        "libstdc++-v3/include/bits/stl_iterator_base_funcs.h",
+        "libstdc++-v3/include/bits/stl_iterator_base_types.h",
+        "libstdc++-v3/include/bits/stl_numeric.h",
+        "libstdc++-v3/include/bits/stl_heap.h",
+        "libstdc++-v3/include/bits/stl_pair.h",
+        "libstdc++-v3/include/bits/stl_raw_storage_iter.h",
+        "libstdc++-v3/include/bits/stl_relops.h",
+        "libstdc++-v3/include/bits/stl_uninitialized.h",
+        "libstdc++-v3/include/bits/text_encoding-data.h",
+        "libstdc++-v3/include/bits/version.h",
+        "libstdc++-v3/include/bits/string_view.tcc",
+        "libstdc++-v3/include/bits/unicode.h",
+        "libstdc++-v3/include/bits/unicode-data.h",
+        "libstdc++-v3/include/bits/uniform_int_dist.h",
+        "libstdc++-v3/include/bits/unique_ptr.h",
+        "libstdc++-v3/include/bits/uses_allocator.h",
+        "libstdc++-v3/include/bits/uses_allocator_args.h",
+        "libstdc++-v3/include/bits/utility.h",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_bits_headers",
+    srcs = [
+        ":libstdcxx_bits_freestanding",
+        "libstdc++-v3/include/bits/allocated_ptr.h",
+        "libstdc++-v3/include/bits/atomic_futex.h",
+        "libstdc++-v3/include/bits/atomic_timed_wait.h",
+        "libstdc++-v3/include/bits/atomic_wait.h",
+        "libstdc++-v3/include/bits/basic_ios.h",
+        "libstdc++-v3/include/bits/basic_ios.tcc",
+        "libstdc++-v3/include/bits/basic_string.h",
+        "libstdc++-v3/include/bits/basic_string.tcc",
+        "libstdc++-v3/include/bits/binders.h",
+        "libstdc++-v3/include/bits/charconv.h",
+        "libstdc++-v3/include/bits/chrono.h",
+        "libstdc++-v3/include/bits/chrono_io.h",
+        "libstdc++-v3/include/bits/codecvt.h",
+        "libstdc++-v3/include/bits/cow_string.h",
+        "libstdc++-v3/include/bits/cpyfunc_impl.h",
+        "libstdc++-v3/include/bits/deque.tcc",
+        "libstdc++-v3/include/bits/erase_if.h",
+        "libstdc++-v3/include/bits/formatfwd.h",
+        "libstdc++-v3/include/bits/forward_list.h",
+        "libstdc++-v3/include/bits/forward_list.tcc",
+        "libstdc++-v3/include/bits/fs_dir.h",
+        "libstdc++-v3/include/bits/fs_fwd.h",
+        "libstdc++-v3/include/bits/fs_ops.h",
+        "libstdc++-v3/include/bits/fs_path.h",
+        "libstdc++-v3/include/bits/fstream.tcc",
+        "libstdc++-v3/include/bits/funcref_impl.h",
+        "libstdc++-v3/include/bits/funcwrap.h",
+        "libstdc++-v3/include/bits/gslice.h",
+        "libstdc++-v3/include/bits/gslice_array.h",
+        "libstdc++-v3/include/bits/hashtable.h",
+        "libstdc++-v3/include/bits/hashtable_policy.h",
+        "libstdc++-v3/include/bits/indirect.h",
+        "libstdc++-v3/include/bits/indirect_array.h",
+        "libstdc++-v3/include/bits/ios_base.h",
+        "libstdc++-v3/include/bits/istream.tcc",
+        "libstdc++-v3/include/bits/list.tcc",
+        "libstdc++-v3/include/bits/locale_classes.h",
+        "libstdc++-v3/include/bits/locale_classes.tcc",
+        "libstdc++-v3/include/bits/locale_conv.h",
+        "libstdc++-v3/include/bits/locale_facets.h",
+        "libstdc++-v3/include/bits/locale_facets.tcc",
+        "libstdc++-v3/include/bits/locale_facets_nonio.h",
+        "libstdc++-v3/include/bits/locale_facets_nonio.tcc",
+        "libstdc++-v3/include/bits/localefwd.h",
+        "libstdc++-v3/include/bits/mask_array.h",
+        "libstdc++-v3/include/bits/memory_resource.h",
+        "libstdc++-v3/include/bits/mofunc_impl.h",
+        "libstdc++-v3/include/bits/new_allocator.h",
+        "libstdc++-v3/include/bits/node_handle.h",
+        "libstdc++-v3/include/bits/ostream.tcc",
+        "libstdc++-v3/include/bits/ostream_insert.h",
+        "libstdc++-v3/include/bits/postypes.h",
+        "libstdc++-v3/include/bits/quoted_string.h",
+        "libstdc++-v3/include/bits/random.h",
+        "libstdc++-v3/include/bits/random.tcc",
+        "libstdc++-v3/include/bits/regex.h",
+        "libstdc++-v3/include/bits/regex.tcc",
+        "libstdc++-v3/include/bits/regex_constants.h",
+        "libstdc++-v3/include/bits/regex_error.h",
+        "libstdc++-v3/include/bits/regex_scanner.h",
+        "libstdc++-v3/include/bits/regex_scanner.tcc",
+        "libstdc++-v3/include/bits/regex_automaton.h",
+        "libstdc++-v3/include/bits/regex_automaton.tcc",
+        "libstdc++-v3/include/bits/regex_compiler.h",
+        "libstdc++-v3/include/bits/regex_compiler.tcc",
+        "libstdc++-v3/include/bits/regex_executor.h",
+        "libstdc++-v3/include/bits/regex_executor.tcc",
+        "libstdc++-v3/include/bits/requires_hosted.h",
+        "libstdc++-v3/include/bits/semaphore_base.h",
+        "libstdc++-v3/include/bits/shared_ptr.h",
+        "libstdc++-v3/include/bits/shared_ptr_atomic.h",
+        "libstdc++-v3/include/bits/shared_ptr_base.h",
+        "libstdc++-v3/include/bits/slice_array.h",
+        "libstdc++-v3/include/bits/specfun.h",
+        "libstdc++-v3/include/bits/sstream.tcc",
+        "libstdc++-v3/include/bits/std_abs.h",
+        "libstdc++-v3/include/bits/std_function.h",
+        "libstdc++-v3/include/bits/std_mutex.h",
+        "libstdc++-v3/include/bits/std_thread.h",
+        "libstdc++-v3/include/bits/stl_bvector.h",
+        "libstdc++-v3/include/bits/stl_deque.h",
+        "libstdc++-v3/include/bits/stl_list.h",
+        "libstdc++-v3/include/bits/stl_map.h",
+        "libstdc++-v3/include/bits/stl_multimap.h",
+        "libstdc++-v3/include/bits/stl_multiset.h",
+        "libstdc++-v3/include/bits/stl_queue.h",
+        "libstdc++-v3/include/bits/stl_relops.h",
+        "libstdc++-v3/include/bits/stl_set.h",
+        "libstdc++-v3/include/bits/stl_stack.h",
+        "libstdc++-v3/include/bits/stl_tempbuf.h",
+        "libstdc++-v3/include/bits/stl_tree.h",
+        "libstdc++-v3/include/bits/stl_vector.h",
+        "libstdc++-v3/include/bits/stream_iterator.h",
+        "libstdc++-v3/include/bits/streambuf_iterator.h",
+        "libstdc++-v3/include/bits/streambuf.tcc",
+        "libstdc++-v3/include/bits/stringfwd.h",
+        "libstdc++-v3/include/bits/this_thread_sleep.h",
+        "libstdc++-v3/include/bits/unique_lock.h",
+        "libstdc++-v3/include/bits/unordered_map.h",
+        "libstdc++-v3/include/bits/unordered_set.h",
+        "libstdc++-v3/include/bits/valarray_array.h",
+        "libstdc++-v3/include/bits/valarray_array.tcc",
+        "libstdc++-v3/include/bits/valarray_before.h",
+        "libstdc++-v3/include/bits/valarray_after.h",
+        "libstdc++-v3/include/bits/vector.tcc",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_bits_sup_headers",
+    srcs = [
+        "libstdc++-v3/libsupc++/atomic_lockfree_defines.h",
+        "libstdc++-v3/libsupc++/cxxabi_forced.h",
+        "libstdc++-v3/libsupc++/cxxabi_init_exception.h",
+        "libstdc++-v3/libsupc++/exception.h",
+        "libstdc++-v3/libsupc++/exception_defines.h",
+        "libstdc++-v3/libsupc++/exception_ptr.h",
+        "libstdc++-v3/libsupc++/hash_bytes.h",
+        "libstdc++-v3/libsupc++/nested_exception.h",
+    ],
+)
+
+# from configure.host
+filegroup(
+    name = "libstdcxx_cpu_opt_bits_random_header",
+    srcs = select({
+        "@platforms//cpu:aarch64": [
+            "libstdc++-v3/config/cpu/aarch64/opt/bits/opt_random.h",
+        ],
+        "@platforms//cpu:x86_64": [
+            "libstdc++-v3/config/cpu/i486/opt/bits/opt_random.h",
+        ],
+    }, no_match_error = "Unsupported CPU architecture for libstdc++"),
+)
+
+
+filegroup(
+    name = "libstdcxx_bits_host_headers",
+    srcs = [
+        ":libstdcxx_cpu_opt_bits_random_header",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_pstl_headers",
+    srcs = [
+        "libstdc++-v3/include/pstl/algorithm_fwd.h",
+        "libstdc++-v3/include/pstl/algorithm_impl.h",
+        "libstdc++-v3/include/pstl/execution_defs.h",
+        "libstdc++-v3/include/pstl/execution_impl.h",
+        "libstdc++-v3/include/pstl/glue_algorithm_defs.h",
+        "libstdc++-v3/include/pstl/glue_algorithm_impl.h",
+        "libstdc++-v3/include/pstl/glue_execution_defs.h",
+        "libstdc++-v3/include/pstl/glue_memory_defs.h",
+        "libstdc++-v3/include/pstl/glue_memory_impl.h",
+        "libstdc++-v3/include/pstl/glue_numeric_defs.h",
+        "libstdc++-v3/include/pstl/glue_numeric_impl.h",
+        "libstdc++-v3/include/pstl/memory_impl.h",
+        "libstdc++-v3/include/pstl/numeric_fwd.h",
+        "libstdc++-v3/include/pstl/numeric_impl.h",
+        "libstdc++-v3/include/pstl/parallel_backend.h",
+        "libstdc++-v3/include/pstl/parallel_backend_tbb.h",
+        "libstdc++-v3/include/pstl/parallel_backend_serial.h",
+        "libstdc++-v3/include/pstl/parallel_backend_utils.h",
+        "libstdc++-v3/include/pstl/parallel_impl.h",
+        "libstdc++-v3/include/pstl/pstl_config.h",
+        "libstdc++-v3/include/pstl/unseq_backend_simd.h",
+        "libstdc++-v3/include/pstl/utils.h",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_backward_freestanding",
+    srcs = [
+        "libstdc++-v3/include/backward/auto_ptr.h",
+        "libstdc++-v3/include/backward/binders.h",
+    ],
+)
+
+
+filegroup(
+    name = "libstdcxx_backward_headers",
+    srcs = [
+        ":libstdcxx_backward_freestanding",
+        "libstdc++-v3/include/backward/backward_warning.h",
+        "libstdc++-v3/include/backward/hash_map",
+        "libstdc++-v3/include/backward/hash_set",
+        "libstdc++-v3/include/backward/hash_fun.h",
+        "libstdc++-v3/include/backward/hashtable.h",
+        "libstdc++-v3/include/backward/strstream",
+    ],
+)
+
+
+
+filegroup(
+    name = "libstdcxx_ext_freestanding",
+    srcs = [
+        "libstdc++-v3/include/ext/aligned_buffer.h",
+        "libstdc++-v3/include/ext/alloc_traits.h",
+        "libstdc++-v3/include/ext/atomicity.h",
+        "libstdc++-v3/include/ext/cast.h",
+        "libstdc++-v3/include/ext/concurrence.h",
+        "libstdc++-v3/include/ext/numeric_traits.h",
+        "libstdc++-v3/include/ext/iterator",
+        "libstdc++-v3/include/ext/pointer.h",
+        "libstdc++-v3/include/ext/type_traits.h",
+        "libstdc++-v3/include/ext/typelist.h",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_ext_headers",
+    srcs = [
+        ":libstdcxx_ext_freestanding",
+        "libstdc++-v3/include/ext/algorithm",
+        "libstdc++-v3/include/ext/bitmap_allocator.h",
+        "libstdc++-v3/include/ext/cmath",
+        "libstdc++-v3/include/ext/codecvt_specializations.h",
+        "libstdc++-v3/include/ext/debug_allocator.h",
+        "libstdc++-v3/include/ext/enc_filebuf.h",
+        "libstdc++-v3/include/ext/extptr_allocator.h",
+        "libstdc++-v3/include/ext/functional",
+        "libstdc++-v3/include/ext/malloc_allocator.h",
+        "libstdc++-v3/include/ext/memory",
+        "libstdc++-v3/include/ext/mt_allocator.h",
+        "libstdc++-v3/include/ext/new_allocator.h",
+        "libstdc++-v3/include/ext/numeric",
+        "libstdc++-v3/include/ext/pod_char_traits.h",
+        "libstdc++-v3/include/ext/pool_allocator.h",
+        "libstdc++-v3/include/ext/random",
+        "libstdc++-v3/include/ext/random.tcc",
+        "libstdc++-v3/include/ext/rb_tree",
+        "libstdc++-v3/include/ext/rc_string_base.h",
+        "libstdc++-v3/include/ext/rope",
+        "libstdc++-v3/include/ext/ropeimpl.h",
+        "libstdc++-v3/include/ext/slist",
+        "libstdc++-v3/include/ext/sso_string_base.h",
+        "libstdc++-v3/include/ext/stdio_filebuf.h",
+        "libstdc++-v3/include/ext/stdio_sync_filebuf.h",
+        "libstdc++-v3/include/ext/string_conversions.h",
+        "libstdc++-v3/include/ext/throw_allocator.h",
+        "libstdc++-v3/include/ext/vstring_fwd.h",
+        "libstdc++-v3/include/ext/vstring.h",
+        "libstdc++-v3/include/ext/vstring.tcc",
+        "libstdc++-v3/include/ext/vstring_util.h",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_compat_headers",
+    srcs = [
+        "libstdc++-v3/include/backward/hash_set",
+        "libstdc++-v3/include/backward/hash_map",
+    ],
+)
+
+# from configure.host
+filegroup(
+    name = "libstdcxx_cpu_opt_ext_random_header",
+    srcs = select({
+        "@platforms//cpu:aarch64": [
+            "libstdc++-v3/config/cpu/aarch64/opt/ext/opt_random.h",
+        ],
+        "@platforms//cpu:x86_64": [
+            "libstdc++-v3/config/cpu/i486/opt/ext/opt_random.h",
+        ],
+    }, no_match_error = "Unsupported CPU architecture for libstdc++"),
+)
+
+filegroup(
+    name = "libstdcxx_ext_host_headers",
+    srcs = [
+        ":libstdcxx_cpu_opt_ext_random_header",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_pb_headers1",
+    srcs = [
+        "libstdc++-v3/include/ext/pb_ds/assoc_container.hpp",
+        "libstdc++-v3/include/ext/pb_ds/exception.hpp",
+        "libstdc++-v3/include/ext/pb_ds/hash_policy.hpp",
+        "libstdc++-v3/include/ext/pb_ds/list_update_policy.hpp",
+        "libstdc++-v3/include/ext/pb_ds/priority_queue.hpp",
+        "libstdc++-v3/include/ext/pb_ds/tag_and_trait.hpp",
+        "libstdc++-v3/include/ext/pb_ds/tree_policy.hpp",
+        "libstdc++-v3/include/ext/pb_ds/trie_policy.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/branch_policy/branch_policy.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/branch_policy/null_node_metadata.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/branch_policy/traits.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/binary_heap_.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/const_iterator.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/point_const_iterator.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/constructors_destructor_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/debug_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/entry_cmp.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/entry_pred.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/erase_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/find_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/info_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/insert_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/iterators_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/policy_access_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/resize_policy.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/split_join_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binary_heap_/trace_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binomial_heap_base_/binomial_heap_base_.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binomial_heap_base_/constructors_destructor_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binomial_heap_base_/debug_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binomial_heap_base_/erase_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binomial_heap_base_/find_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binomial_heap_base_/insert_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binomial_heap_base_/split_join_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binomial_heap_/binomial_heap_.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binomial_heap_/constructors_destructor_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/binomial_heap_/debug_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/bin_search_tree_/bin_search_tree_.hpp",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_pb_headers2",
+    srcs = [
+        "libstdc++-v3/include/ext/pb_ds/detail/bin_search_tree_/constructors_destructor_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/bin_search_tree_/debug_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/bin_search_tree_/erase_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/bin_search_tree_/find_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/bin_search_tree_/info_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/bin_search_tree_/insert_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/bin_search_tree_/iterators_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/bin_search_tree_/node_iterators.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/bin_search_tree_/point_iterators.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/bin_search_tree_/policy_access_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/bin_search_tree_/r_erase_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/bin_search_tree_/rotate_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/bin_search_tree_/split_join_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/bin_search_tree_/traits.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/cc_ht_map_.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/cmp_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/cond_key_dtor_entry_dealtor.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/constructor_destructor_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/constructor_destructor_no_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/constructor_destructor_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/debug_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/debug_no_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/debug_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/entry_list_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/erase_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/erase_no_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/erase_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/find_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/find_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/info_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/insert_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/insert_no_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/insert_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/iterators_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/policy_access_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/resize_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/resize_no_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/resize_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/size_fn_imps.hpp",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_pb_headers3",
+    srcs = [
+        "libstdc++-v3/include/ext/pb_ds/detail/cc_hash_table_map_/trace_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/cond_dealtor.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/container_base_dispatch.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/eq_fn/eq_by_less.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/eq_fn/hash_eq_fn.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/constructor_destructor_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/constructor_destructor_no_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/constructor_destructor_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/debug_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/debug_no_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/debug_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/erase_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/erase_no_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/erase_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/find_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/find_no_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/find_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/gp_ht_map_.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/info_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/insert_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/insert_no_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/insert_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/iterator_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/policy_access_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/resize_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/resize_no_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/resize_store_hash_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/gp_hash_table_map_/trace_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/hash_fn/direct_mask_range_hashing_imp.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/hash_fn/direct_mod_range_hashing_imp.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/hash_fn/linear_probe_fn_imp.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/hash_fn/mask_based_range_hashing.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/hash_fn/mod_based_range_hashing.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/hash_fn/probe_fn_base.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/hash_fn/quadratic_probe_fn_imp.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/hash_fn/ranged_hash_fn.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/hash_fn/ranged_probe_fn.hpp",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_pb_headers4",
+    srcs = [
+        "libstdc++-v3/include/ext/pb_ds/detail/hash_fn/sample_probe_fn.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/hash_fn/sample_ranged_hash_fn.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/hash_fn/sample_ranged_probe_fn.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/hash_fn/sample_range_hashing.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/left_child_next_sibling_heap_/const_iterator.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/left_child_next_sibling_heap_/point_const_iterator.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/left_child_next_sibling_heap_/constructors_destructor_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/left_child_next_sibling_heap_/debug_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/left_child_next_sibling_heap_/erase_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/left_child_next_sibling_heap_/info_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/left_child_next_sibling_heap_/insert_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/left_child_next_sibling_heap_/iterators_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/left_child_next_sibling_heap_/left_child_next_sibling_heap_.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/left_child_next_sibling_heap_/node.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/left_child_next_sibling_heap_/policy_access_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/left_child_next_sibling_heap_/trace_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/list_update_map_/constructor_destructor_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/list_update_map_/debug_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/list_update_map_/entry_metadata_base.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/list_update_map_/erase_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/list_update_map_/find_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/list_update_map_/info_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/list_update_map_/insert_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/list_update_map_/iterators_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/list_update_map_/lu_map_.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/list_update_map_/trace_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/list_update_policy/lu_counter_metadata.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/list_update_policy/sample_update_policy.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/debug_map_base.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/ov_tree_map_/constructors_destructor_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/ov_tree_map_/debug_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/ov_tree_map_/erase_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/ov_tree_map_/info_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/ov_tree_map_/insert_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/ov_tree_map_/iterators_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/ov_tree_map_/node_iterators.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/ov_tree_map_/ov_tree_map_.hpp",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_pb_headers5",
+    srcs = [
+        "libstdc++-v3/include/ext/pb_ds/detail/ov_tree_map_/policy_access_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/ov_tree_map_/split_join_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/ov_tree_map_/traits.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pairing_heap_/constructors_destructor_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pairing_heap_/debug_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pairing_heap_/erase_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pairing_heap_/find_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pairing_heap_/insert_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pairing_heap_/pairing_heap_.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pairing_heap_/split_join_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/constructors_destructor_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/debug_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/erase_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/find_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/info_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/insert_join_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/iterators_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/pat_trie_.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/pat_trie_base.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/policy_access_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/r_erase_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/rotate_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/split_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/synth_access_traits.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/trace_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/traits.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/pat_trie_/update_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/priority_queue_base_dispatch.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rb_tree_map_/constructors_destructor_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rb_tree_map_/debug_fn_imps.hpp",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_pb_headers6",
+    srcs = [
+        "libstdc++-v3/include/ext/pb_ds/detail/rb_tree_map_/erase_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rb_tree_map_/find_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rb_tree_map_/info_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rb_tree_map_/insert_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rb_tree_map_/node.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rb_tree_map_/rb_tree_.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rb_tree_map_/split_join_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rb_tree_map_/traits.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rc_binomial_heap_/constructors_destructor_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rc_binomial_heap_/debug_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rc_binomial_heap_/erase_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rc_binomial_heap_/insert_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rc_binomial_heap_/rc_binomial_heap_.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rc_binomial_heap_/rc.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rc_binomial_heap_/split_join_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/rc_binomial_heap_/trace_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/resize_policy/cc_hash_max_collision_check_resize_trigger_imp.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/resize_policy/hash_exponential_size_policy_imp.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/resize_policy/hash_load_check_resize_trigger_imp.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/resize_policy/hash_load_check_resize_trigger_size_base.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/resize_policy/hash_prime_size_policy_imp.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/resize_policy/hash_standard_resize_policy_imp.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/resize_policy/sample_resize_policy.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/resize_policy/sample_resize_trigger.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/resize_policy/sample_size_policy.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/splay_tree_/constructors_destructor_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/splay_tree_/debug_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/splay_tree_/erase_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/splay_tree_/find_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/splay_tree_/info_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/splay_tree_/insert_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/splay_tree_/node.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/splay_tree_/splay_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/splay_tree_/splay_tree_.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/splay_tree_/split_join_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/splay_tree_/traits.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/standard_policies.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/thin_heap_/constructors_destructor_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/thin_heap_/debug_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/thin_heap_/erase_fn_imps.hpp",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_pb_headers7",
+    srcs = [
+        "libstdc++-v3/include/ext/pb_ds/detail/thin_heap_/find_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/thin_heap_/insert_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/thin_heap_/split_join_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/thin_heap_/thin_heap_.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/thin_heap_/trace_fn_imps.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/tree_policy/node_metadata_selector.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/tree_policy/order_statistics_imp.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/tree_policy/sample_tree_node_update.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/tree_trace_base.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/trie_policy/node_metadata_selector.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/trie_policy/order_statistics_imp.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/trie_policy/prefix_search_node_update_imp.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/trie_policy/sample_trie_access_traits.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/trie_policy/sample_trie_node_update.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/trie_policy/trie_string_access_traits_imp.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/trie_policy/trie_policy_base.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/types_traits.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/type_utils.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/unordered_iterator/const_iterator.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/unordered_iterator/point_const_iterator.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/unordered_iterator/iterator.hpp",
+        "libstdc++-v3/include/ext/pb_ds/detail/unordered_iterator/point_iterator.hpp",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_tr1_headers",
+    srcs = [
+        "libstdc++-v3/include/tr1/array",
+        "libstdc++-v3/include/tr1/bessel_function.tcc",
+        "libstdc++-v3/include/tr1/beta_function.tcc",
+        "libstdc++-v3/include/tr1/ccomplex",
+        "libstdc++-v3/include/tr1/cctype",
+        "libstdc++-v3/include/tr1/cfenv",
+        "libstdc++-v3/include/tr1/cfloat",
+        "libstdc++-v3/include/tr1/cinttypes",
+        "libstdc++-v3/include/tr1/climits",
+        "libstdc++-v3/include/tr1/cmath",
+        "libstdc++-v3/include/tr1/complex",
+        "libstdc++-v3/include/tr1/complex.h",
+        "libstdc++-v3/include/tr1/cstdarg",
+        "libstdc++-v3/include/tr1/cstdbool",
+        "libstdc++-v3/include/tr1/cstdint",
+        "libstdc++-v3/include/tr1/cstdio",
+        "libstdc++-v3/include/tr1/cstdlib",
+        "libstdc++-v3/include/tr1/ctgmath",
+        "libstdc++-v3/include/tr1/ctime",
+        "libstdc++-v3/include/tr1/ctype.h",
+        "libstdc++-v3/include/tr1/cwchar",
+        "libstdc++-v3/include/tr1/cwctype",
+        "libstdc++-v3/include/tr1/ell_integral.tcc",
+        "libstdc++-v3/include/tr1/exp_integral.tcc",
+        "libstdc++-v3/include/tr1/fenv.h",
+        "libstdc++-v3/include/tr1/float.h",
+        "libstdc++-v3/include/tr1/functional",
+        "libstdc++-v3/include/tr1/functional_hash.h",
+        "libstdc++-v3/include/tr1/gamma.tcc",
+        "libstdc++-v3/include/tr1/hypergeometric.tcc",
+        "libstdc++-v3/include/tr1/hashtable.h",
+        "libstdc++-v3/include/tr1/hashtable_policy.h",
+        "libstdc++-v3/include/tr1/inttypes.h",
+        "libstdc++-v3/include/tr1/limits.h",
+        "libstdc++-v3/include/tr1/math.h",
+        "libstdc++-v3/include/tr1/memory",
+        "libstdc++-v3/include/tr1/modified_bessel_func.tcc",
+        "libstdc++-v3/include/tr1/poly_hermite.tcc",
+        "libstdc++-v3/include/tr1/poly_laguerre.tcc",
+        "libstdc++-v3/include/tr1/legendre_function.tcc",
+        "libstdc++-v3/include/tr1/random",
+        "libstdc++-v3/include/tr1/random.h",
+        "libstdc++-v3/include/tr1/random.tcc",
+        "libstdc++-v3/include/tr1/regex",
+        "libstdc++-v3/include/tr1/riemann_zeta.tcc",
+        "libstdc++-v3/include/tr1/shared_ptr.h",
+        "libstdc++-v3/include/tr1/special_function_util.h",
+        "libstdc++-v3/include/tr1/stdarg.h",
+        "libstdc++-v3/include/tr1/stdbool.h",
+        "libstdc++-v3/include/tr1/stdint.h",
+        "libstdc++-v3/include/tr1/stdio.h",
+        "libstdc++-v3/include/tr1/stdlib.h",
+        "libstdc++-v3/include/tr1/tgmath.h",
+        "libstdc++-v3/include/tr1/tuple",
+        "libstdc++-v3/include/tr1/type_traits",
+        "libstdc++-v3/include/tr1/unordered_map",
+        "libstdc++-v3/include/tr1/unordered_map.h",
+        "libstdc++-v3/include/tr1/unordered_set",
+        "libstdc++-v3/include/tr1/unordered_set.h",
+        "libstdc++-v3/include/tr1/utility",
+        "libstdc++-v3/include/tr1/wchar.h",
+        "libstdc++-v3/include/tr1/wctype.h",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_tr2_headers",
+    srcs = [
+        "libstdc++-v3/include/tr2/bool_set",
+        "libstdc++-v3/include/tr2/bool_set.tcc",
+        "libstdc++-v3/include/tr2/dynamic_bitset",
+        "libstdc++-v3/include/tr2/dynamic_bitset.tcc",
+        "libstdc++-v3/include/tr2/ratio",
+        "libstdc++-v3/include/tr2/type_traits",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_decimal_headers",
+    srcs = [
+        "libstdc++-v3/include/decimal/decimal",
+        "libstdc++-v3/include/decimal/decimal.h",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_experimental_headers",
+    srcs = [
+        "libstdc++-v3/include/experimental/algorithm",
+        "libstdc++-v3/include/experimental/any",
+        "libstdc++-v3/include/experimental/array",
+        "libstdc++-v3/include/experimental/buffer",
+        "libstdc++-v3/include/experimental/chrono",
+        "libstdc++-v3/include/experimental/contract",
+        "libstdc++-v3/include/experimental/deque",
+        "libstdc++-v3/include/experimental/executor",
+        "libstdc++-v3/include/experimental/forward_list",
+        "libstdc++-v3/include/experimental/functional",
+        "libstdc++-v3/include/experimental/internet",
+        "libstdc++-v3/include/experimental/io_context",
+        "libstdc++-v3/include/experimental/iterator",
+        "libstdc++-v3/include/experimental/list",
+        "libstdc++-v3/include/experimental/map",
+        "libstdc++-v3/include/experimental/memory",
+        "libstdc++-v3/include/experimental/memory_resource",
+        "libstdc++-v3/include/experimental/net",
+        "libstdc++-v3/include/experimental/netfwd",
+        "libstdc++-v3/include/experimental/numeric",
+        "libstdc++-v3/include/experimental/optional",
+        "libstdc++-v3/include/experimental/propagate_const",
+        "libstdc++-v3/include/experimental/random",
+        "libstdc++-v3/include/experimental/ratio",
+        "libstdc++-v3/include/experimental/regex",
+        "libstdc++-v3/include/experimental/scope",
+        "libstdc++-v3/include/experimental/set",
+        "libstdc++-v3/include/experimental/simd",
+        "libstdc++-v3/include/experimental/socket",
+        "libstdc++-v3/include/experimental/source_location",
+        "libstdc++-v3/include/experimental/string",
+        "libstdc++-v3/include/experimental/string_view",
+        "libstdc++-v3/include/experimental/synchronized_value",
+        "libstdc++-v3/include/experimental/system_error",
+        "libstdc++-v3/include/experimental/timer",
+        "libstdc++-v3/include/experimental/tuple",
+        "libstdc++-v3/include/experimental/type_traits",
+        "libstdc++-v3/include/experimental/unordered_map",
+        "libstdc++-v3/include/experimental/unordered_set",
+        "libstdc++-v3/include/experimental/utility",
+        "libstdc++-v3/include/experimental/vector",
+        ":libstdcxx_experimental_filesystem_headers",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_experimental_bits_headers",
+    srcs = [
+        "libstdc++-v3/include/experimental/bits/lfts_config.h",
+        "libstdc++-v3/include/experimental/bits/net.h",
+        "libstdc++-v3/include/experimental/bits/numeric_traits.h",
+        "libstdc++-v3/include/experimental/bits/shared_ptr.h",
+        "libstdc++-v3/include/experimental/bits/simd.h",
+        "libstdc++-v3/include/experimental/bits/simd_builtin.h",
+        "libstdc++-v3/include/experimental/bits/simd_converter.h",
+        "libstdc++-v3/include/experimental/bits/simd_detail.h",
+        "libstdc++-v3/include/experimental/bits/simd_fixed_size.h",
+        "libstdc++-v3/include/experimental/bits/simd_math.h",
+        "libstdc++-v3/include/experimental/bits/simd_neon.h",
+        "libstdc++-v3/include/experimental/bits/simd_ppc.h",
+        "libstdc++-v3/include/experimental/bits/simd_scalar.h",
+        "libstdc++-v3/include/experimental/bits/simd_sve.h",
+        "libstdc++-v3/include/experimental/bits/simd_x86.h",
+        "libstdc++-v3/include/experimental/bits/simd_x86_conversions.h",
+        "libstdc++-v3/include/experimental/bits/string_view.tcc",
+        ":libstdcxx_experimental_bits_filesystem_headers",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_experimental_filesystem_headers",
+    srcs = [
+        "libstdc++-v3/include/experimental/filesystem",
+    ],
+)
+
+filegroup(
+        name = "libstdcxx_experimental_bits_filesystem_headers",
+        srcs = [
+            "libstdc++-v3/include/experimental/bits/fs_dir.h",
+            "libstdc++-v3/include/experimental/bits/fs_fwd.h",
+            "libstdc++-v3/include/experimental/bits/fs_ops.h",
+            "libstdc++-v3/include/experimental/bits/fs_path.h",
+        ],
+)
+
+filegroup(
+    name = "libstdcxx_c_base_freestanding",
+    srcs = [
+        "libstdc++-v3/include/c_global/cfloat",
+        "libstdc++-v3/include/c_global/climits",
+        "libstdc++-v3/include/c_global/cstdalign",
+        "libstdc++-v3/include/c_global/cstdarg",
+        "libstdc++-v3/include/c_global/cstdbool",
+        "libstdc++-v3/include/c_global/cstddef",
+        "libstdc++-v3/include/c_global/cstdint",
+        "libstdc++-v3/include/c_global/cstdlib",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_c_base_headers",
+    srcs = [
+        ":libstdcxx_c_base_freestanding",
+        "libstdc++-v3/include/c_global/cassert",
+        "libstdc++-v3/include/c_global/ccomplex",
+        "libstdc++-v3/include/c_global/cctype",
+        "libstdc++-v3/include/c_global/cerrno",
+        "libstdc++-v3/include/c_global/cfenv",
+        "libstdc++-v3/include/c_global/cinttypes",
+        "libstdc++-v3/include/c_global/ciso646",
+        "libstdc++-v3/include/c_global/clocale",
+        "libstdc++-v3/include/c_global/cmath",
+        "libstdc++-v3/include/c_global/csetjmp",
+        "libstdc++-v3/include/c_global/csignal",
+        "libstdc++-v3/include/c_global/cstdio",
+        "libstdc++-v3/include/c_global/cstring",
+        "libstdc++-v3/include/c_global/ctgmath",
+        "libstdc++-v3/include/c_global/ctime",
+        "libstdc++-v3/include/c_global/cuchar",
+        "libstdc++-v3/include/c_global/cwchar",
+        "libstdc++-v3/include/c_global/cwctype",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_c_compatibility_headers_c_global",
+    srcs = [
+            "libstdc++-v3/include/c_compatibility/complex.h",
+            "libstdc++-v3/include/c_compatibility/fenv.h",
+            "libstdc++-v3/include/c_compatibility/tgmath.h",
+            "libstdc++-v3/include/c_compatibility/math.h",
+            "libstdc++-v3/include/c_compatibility/stdatomic.h",
+            "libstdc++-v3/include/c_compatibility/stdbit.h",
+            "libstdc++-v3/include/c_compatibility/stdckdint.h",
+            "libstdc++-v3/include/c_compatibility/stdlib.h",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_c_compatibility_headers_c",
+    srcs = [
+        "libstdc++-v3/include/c_compatibility/assert.h",
+        "libstdc++-v3/include/c_compatibility/complex.h",
+        "libstdc++-v3/include/c_compatibility/ctype.h",
+        "libstdc++-v3/include/c_compatibility/errno.h",
+        "libstdc++-v3/include/c_compatibility/fenv.h",
+        "libstdc++-v3/include/c_compatibility/float.h",
+        "libstdc++-v3/include/c_compatibility/inttypes.h",
+        "libstdc++-v3/include/c_compatibility/iso646.h",
+        "libstdc++-v3/include/c_compatibility/limits.h",
+        "libstdc++-v3/include/c_compatibility/locale.h",
+        "libstdc++-v3/include/c_compatibility/math.h",
+        "libstdc++-v3/include/c_compatibility/setjmp.h",
+        "libstdc++-v3/include/c_compatibility/signal.h",
+        "libstdc++-v3/include/c_compatibility/stdarg.h",
+        "libstdc++-v3/include/c_compatibility/stdbool.h",
+        "libstdc++-v3/include/c_compatibility/stddef.h",
+        "libstdc++-v3/include/c_compatibility/stdint.h",
+        "libstdc++-v3/include/c_compatibility/stdio.h",
+        "libstdc++-v3/include/c_compatibility/stdlib.h",
+        "libstdc++-v3/include/c_compatibility/string.h",
+        "libstdc++-v3/include/c_compatibility/tgmath.h",
+        "libstdc++-v3/include/c_compatibility/time.h",
+        "libstdc++-v3/include/c_compatibility/uchar.h",
+        "libstdc++-v3/include/c_compatibility/wchar.h",
+        "libstdc++-v3/include/c_compatibility/wctype.h",
+    ],
+)
+
+# TODO(cerisier): choose between c, c_global or c_std
+filegroup(
+    name = "libstdcxx_c_compatibility_headers",
+    srcs = [
+        ":libstdcxx_c_compatibility_headers_c_global",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_debug_headers_freestanding",
+    srcs = [
+        "libstdc++-v3/include/debug/assertions.h",
+        "libstdc++-v3/include/debug/debug.h",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_debug_headers",
+    srcs = [
+        ":libstdcxx_debug_headers_freestanding",
+        "libstdc++-v3/include/debug/bitset",
+        "libstdc++-v3/include/debug/deque",
+        "libstdc++-v3/include/debug/formatter.h",
+        "libstdc++-v3/include/debug/forward_list",
+        "libstdc++-v3/include/debug/functions.h",
+        "libstdc++-v3/include/debug/helper_functions.h",
+        "libstdc++-v3/include/debug/inplace_vector",
+        "libstdc++-v3/include/debug/list",
+        "libstdc++-v3/include/debug/map",
+        "libstdc++-v3/include/debug/macros.h",
+        "libstdc++-v3/include/debug/map.h",
+        "libstdc++-v3/include/debug/multimap.h",
+        "libstdc++-v3/include/debug/multiset.h",
+        "libstdc++-v3/include/debug/safe_base.h",
+        "libstdc++-v3/include/debug/safe_container.h",
+        "libstdc++-v3/include/debug/safe_iterator.h",
+        "libstdc++-v3/include/debug/safe_iterator.tcc",
+        "libstdc++-v3/include/debug/safe_local_iterator.h",
+        "libstdc++-v3/include/debug/safe_local_iterator.tcc",
+        "libstdc++-v3/include/debug/safe_sequence.h",
+        "libstdc++-v3/include/debug/safe_sequence.tcc",
+        "libstdc++-v3/include/debug/safe_unordered_base.h",
+        "libstdc++-v3/include/debug/safe_unordered_container.h",
+        "libstdc++-v3/include/debug/safe_unordered_container.tcc",
+        "libstdc++-v3/include/debug/set",
+        "libstdc++-v3/include/debug/set.h",
+        "libstdc++-v3/include/debug/stl_iterator.h",
+        "libstdc++-v3/include/debug/string",
+        "libstdc++-v3/include/debug/unordered_map",
+        "libstdc++-v3/include/debug/unordered_set",
+        "libstdc++-v3/include/debug/vector",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_parallel_headers",
+    srcs = [
+        "libstdc++-v3/include/parallel/algo.h",
+        "libstdc++-v3/include/parallel/algobase.h",
+        "libstdc++-v3/include/parallel/algorithm",
+        "libstdc++-v3/include/parallel/algorithmfwd.h",
+        "libstdc++-v3/include/parallel/balanced_quicksort.h",
+        "libstdc++-v3/include/parallel/base.h",
+        "libstdc++-v3/include/parallel/basic_iterator.h",
+        "libstdc++-v3/include/parallel/checkers.h",
+        "libstdc++-v3/include/parallel/compatibility.h",
+        "libstdc++-v3/include/parallel/compiletime_settings.h",
+        "libstdc++-v3/include/parallel/equally_split.h",
+        "libstdc++-v3/include/parallel/features.h",
+        "libstdc++-v3/include/parallel/find.h",
+        "libstdc++-v3/include/parallel/find_selectors.h",
+        "libstdc++-v3/include/parallel/for_each.h",
+        "libstdc++-v3/include/parallel/for_each_selectors.h",
+        "libstdc++-v3/include/parallel/iterator.h",
+        "libstdc++-v3/include/parallel/list_partition.h",
+        "libstdc++-v3/include/parallel/losertree.h",
+        "libstdc++-v3/include/parallel/merge.h",
+        "libstdc++-v3/include/parallel/multiseq_selection.h",
+        "libstdc++-v3/include/parallel/multiway_merge.h",
+        "libstdc++-v3/include/parallel/multiway_mergesort.h",
+        "libstdc++-v3/include/parallel/numeric",
+        "libstdc++-v3/include/parallel/numericfwd.h",
+        "libstdc++-v3/include/parallel/omp_loop.h",
+        "libstdc++-v3/include/parallel/omp_loop_static.h",
+        "libstdc++-v3/include/parallel/par_loop.h",
+        "libstdc++-v3/include/parallel/parallel.h",
+        "libstdc++-v3/include/parallel/partial_sum.h",
+        "libstdc++-v3/include/parallel/partition.h",
+        "libstdc++-v3/include/parallel/queue.h",
+        "libstdc++-v3/include/parallel/quicksort.h",
+        "libstdc++-v3/include/parallel/random_number.h",
+        "libstdc++-v3/include/parallel/random_shuffle.h",
+        "libstdc++-v3/include/parallel/search.h",
+        "libstdc++-v3/include/parallel/set_operations.h",
+        "libstdc++-v3/include/parallel/settings.h",
+        "libstdc++-v3/include/parallel/sort.h",
+        "libstdc++-v3/include/parallel/tags.h",
+        "libstdc++-v3/include/parallel/types.h",
+        "libstdc++-v3/include/parallel/unique_copy.h",
+        "libstdc++-v3/include/parallel/workstealing.h",
+    ],
+)
+
+# from configure.host
+filegroup(
+    name = "libstdcxx_ctype_base",
+    srcs = [
+        "libstdc++-v3/config/os/gnu-linux/ctype_base.h",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_ctype_inline",
+    srcs = [
+        "libstdc++-v3/config/os/gnu-linux/ctype_inline.h",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_os_defines",
+    srcs = [
+        "libstdc++-v3/config/os/gnu-linux/os_defines.h",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_atomic_word",
+    srcs = [
+        # aarch64 and x86_64 are covered by generic
+        "libstdc++-v3/config/cpu/generic/atomic_word.h",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_cxxabi_tweaks",
+    srcs = [
+        # aarch64 and x86_64 are covered by generic
+        "libstdc++-v3/config/cpu/generic/cxxabi_tweaks.h",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_cpu_defines",
+    srcs = [
+        # aarch64 and x86_64 are covered by generic
+        "libstdc++-v3/config/cpu/generic/cpu_defines.h",
+    ],
+)
+
+filegroup(
+    name = "libstdcxx_error_constants",
+    srcs = [
+        "libstdc++-v3/config/os/generic/error_constants.h",
+    ],
+)
+
+# host_srcdir = ${glibcxx_srcdir}/$(OS_INC_SRCDIR)
+# host_builddir = ./${host_alias}/bits
+# host_installdir = ${gxx_include_dir}/${host_alias}$(MULTISUBDIR)/bits
+# host_headers = \
+# 	${host_srcdir}/ctype_base.h \
+# 	${host_srcdir}/ctype_inline.h \
+# 	${host_srcdir}/os_defines.h \
+# 	${glibcxx_srcdir}/$(ATOMIC_WORD_SRCDIR)/atomic_word.h \
+# 	${glibcxx_srcdir}/$(ABI_TWEAKS_SRCDIR)/cxxabi_tweaks.h \
+# 	${glibcxx_srcdir}/$(CPU_DEFINES_SRCDIR)/cpu_defines.h \
+# 	${glibcxx_srcdir}/$(ERROR_CONSTANTS_SRCDIR)/error_constants.h \
+# 	${glibcxx_srcdir}/include/precompiled/stdc++.h \
+# 	${glibcxx_srcdir}/include/precompiled/stdtr1c++.h \
+# 	${glibcxx_srcdir}/include/precompiled/extc++.h
+filegroup(
+    name = "libstdcxx_host_headers",
+    srcs = [
+        ":libstdcxx_ctype_base",
+        ":libstdcxx_ctype_inline",
+        ":libstdcxx_os_defines",
+        ":libstdcxx_atomic_word",
+        ":libstdcxx_cxxabi_tweaks",
+        ":libstdcxx_cpu_defines",
+        ":libstdcxx_error_constants",
+        "libstdc++-v3/include/precompiled/stdc++.h",
+        "libstdc++-v3/include/precompiled/stdtr1c++.h",
+        "libstdc++-v3/include/precompiled/extc++.h",
+    ]
+)
+
+# host_headers_extra = \
+# 	${host_builddir}/basic_file.h \
+# 	${host_builddir}/c++config.h \
+# 	${host_builddir}/c++allocator.h \
+# 	${host_builddir}/c++io.h \
+# 	${host_builddir}/c++locale.h \
+# 	${host_builddir}/messages_members.h \
+# 	${host_builddir}/time_members.h
+# 
+# these headers need to be renamed
+exports_files(
+    [
+        "libstdc++-v3/config/io/basic_file_stdio.h", # basic_file.h from (acinclude.m4:BASIC_FILE_H)
+        "libstdc++-v3/config/allocator/malloc_allocator_base.h", # c++allocator.h from (acinclude.m4:ALLOCATOR_H)
+        # "config/allocator/new_allocator_base.h",    # c++allocator.h from (acinclude.m4:ALLOCATOR_H)
+        "libstdc++-v3/config/io/c_io_stdio.h", # c++io.h from (acinclude.m4:CSTDIO_H)
+
+        # Other variants are possible but we force gnu here.
+        "libstdc++-v3/config/locale/gnu/c_locale.h", # c++locale.h  from (acinclude.m4:CLOCALE_H)
+        "libstdc++-v3/config/locale/gnu/messages_members.h", # messages_members.h from (acinclude.m4:CMESSAGES_H)
+        "libstdc++-v3/config/locale/gnu/time_members.h", # time_members.h from (acinclude.m4:CTIME_H)
+    ],
+)
+
+# thread_host_headers = \
+# 	${host_builddir}/gthr.h \
+# 	${host_builddir}/gthr-single.h \
+# 	${host_builddir}/gthr-posix.h \
+# 	${host_builddir}/gthr-default.h
+exports_files(
+    [
+        "libgcc/gthr.h",
+        "libgcc/gthr-single.h",
+        "libgcc/gthr-posix.h",
+        # ghtr-default.h is gthr-posix.h on linux
+    ]
+)
